@@ -1,4 +1,5 @@
 { pkgs, inputs, ... }: {
+  imports = [ inputs.zen-browser.homeModules.default ];
   programs.zen-browser = {
     enable = true;
     package = inputs.zen-browser.packages.x86_64-linux.default;
@@ -7,7 +8,10 @@
       settings = {
         "media.hardwaremediakeys.enabled" = false;
         "browser.translations.automaticallyPopup" = false;
+        "signon.rememberSignons" = false;
+        "signon.autofillForms" = false;
         "zen.theme.gradient.show-custom-colors" = true;
+        "zen.window-sync.enabled" = false;
       };
 
       extensions.packages = with pkgs.firefox-addons; [

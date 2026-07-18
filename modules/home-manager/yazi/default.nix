@@ -2,6 +2,7 @@
   home.packages = [
     pkgs.trash-cli
     pkgs.mediainfo
+    pkgs.unar
   ];
 
   programs.yazi = {

@@ -7,7 +7,6 @@
 {
   imports = [
     inputs.nix-index-database.homeModules.default
-    inputs.zen-browser.homeModules.default
 
     ../../modules/stylix-shared.nix
     ../../modules/home-manager
@@ -26,12 +25,22 @@
   programs.btop.enable = true;
   programs.ripgrep.enable = true;
 
-  programs.mangohud.enable = true;
+  programs.thunderbird.enable = true;
 
   programs.nh = {
     enable = true;
     flake = "${config.home.homeDirectory}/.nixconf";
   };
+
+  programs.mangohud = {
+    enable = true;
+    settings = {
+      fps_limit = 144;
+      no_display = true;
+      fps_limit_method = "late";
+    };
+  };
+  stylix.targets.mangohud.enable = false;
 
   services.kdeconnect = {
     enable = true;
@@ -39,8 +48,11 @@
   };
 
   home.packages = [
+    pkgs.calcure
     pkgs.openmw
     pkgs.pavucontrol
+    pkgs.proton-vpn
+    pkgs.qbittorrent
   ];
 
   home.pointerCursor.enable = true;

@@ -32,6 +32,7 @@ in
         }
         "/var/lib/nixos"
         "/var/lib/sbctl"
+        "/var/lib/flatpak"
         "/var/lib/systemd/timers"
         "/var/log"
         "/var/lib/bluetooth"
@@ -52,12 +53,19 @@ in
 
           ".nixconf"
 
+          ".cache/nix"
+          ".cache/tldr"
+          ".cache/fontconfig"
+
+          ".config/calcure"
           ".config/discord"
           ".config/kdeconnect"
-          ".config/kew"
           ".config/qobuz-dl"
           ".config/sops"
           ".config/zen"
+          ".config/Proton"
+
+          ".thunderbird"
 
           ".local/share/fish"
           ".local/share/zoxide"
@@ -65,12 +73,20 @@ in
           ".local/state/noctalia"
           ".local/state/wireplumber"
 
+          #flatpaks
+          # ".local/share/flatpak"
+          # ".var/app"
+
           #Games
           "Games"
           ".local/share/Steam"
           ".steam"
+
           ".factorio"
           ".config/EgoSoft"
+
+          ".config/openmw"
+          ".local/share/openmw"
         ];
       };
     };
@@ -80,6 +96,8 @@ in
 
       directories = [
         "Music"
+        # ".config/linux-mod-organizer"
+        # ".local/share/linux-mod-organizer"
       ];
     };
   };

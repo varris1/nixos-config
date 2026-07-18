@@ -51,6 +51,7 @@
         };
       };
       keys.normal = {
+        "V" = "shrink_to_line_bounds";
         "C-r" = ":reload-all";
         "esc" = [
           "collapse_selection"

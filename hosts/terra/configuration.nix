@@ -2,7 +2,6 @@
   pkgs,
   lib,
   inputs,
-  config,
   ...
 }:
 {
@@ -23,8 +22,9 @@
     extraConfig = ''
       term_background: FF000000
     '';
+    efiInstallAsRemovable = true;
   };
-  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.efi.canTouchEfiVariables = false;
 
   # boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.kernelPackages = pkgs.linuxPackages;
@@ -38,11 +38,32 @@
     options rtw89pci disable_clkreq=y
   '';
 
+  boot.kernelParams = [
+    "amdgpu.seamless=1"
+    "quiet"
+
+    "zswap.enabled=1"
+    "zswap.shrinker_enabled=1"
+  ];
+
   networking.hostName = "terra"; # Define your hostname.
 
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/Vienna";
+
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "de_AT.UTF-8";
+    LC_IDENTIFICATION = "de_AT.UTF-8";
+    LC_MEASUREMENT = "de_AT.UTF-8";
+    LC_MONETARY = "de_AT.UTF-8";
+    LC_NAME = "de_AT.UTF-8";
+    LC_NUMERIC = "de_AT.UTF-8";
+    LC_PAPER = "de_AT.UTF-8";
+    LC_TELEPHONE = "de_AT.UTF-8";
+    LC_TIME = "de_AT.UTF-8";
+  };
 
   services.udev.extraRules = /* udev */ ''
     #fixes instant wakeup on gigabyte mobos
@@ -112,6 +133,9 @@
 
   programs.dconf.enable = true;
 
+  programs.fuse.enable = true;
+  programs.fuse.userAllowOther = true;
+
   users.mutableUsers = false;
   users.users.manuel = {
     isNormalUser = true;
@@ -151,13 +175,16 @@
   services.power-profiles-daemon.enable = true;
 
   environment.systemPackages = with pkgs; [
-    file
     fd
+    file
     helix
     lm_sensors
     ripgrep
-    sops
     sbctl
+    sops
+    steam-run
+    fuse-overlayfs
+    moonlight-qt
   ];
 
   programs.mtr.enable = true;
@@ -219,6 +246,7 @@
       dates = "weekly";
       options = "--delete-older-than 30d";
     };
+
     settings = {
       experimental-features = [
         "nix-command"
@@ -227,6 +255,15 @@
       ];
       auto-optimise-store = true;
       warn-dirty = false;
+
+      substituters = [
+        "https://niri-nix.cachix.org"
+      ];
+
+      trusted-public-keys = [
+        "niri-nix.cachix.org-1:SvFtqpDcf7Sm1SMJdby1/+Y+6f3Yt3/3PMcSTKPJNJ0="
+      ];
+
     };
     nixPath = lib.mapAttrsToList (name: flake: "${name}=${flake.outPath}") inputs;
     channel.enable = false;
@@ -240,6 +277,9 @@
     };
     overlays = [ inputs.firefox-addons.overlays.default ];
   };
+
+  documentation.enable = false;
+  documentation.nixos.enable = false;
 
   system.stateVersion = "26.05";
 }

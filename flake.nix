@@ -46,7 +46,9 @@
       systems = [ "x86_64-linux" ];
 
       imports = [
+        (inputs.import-tree ./hosts)
         (inputs.import-tree ./modules)
+        (inputs.import-tree ./users)
       ];
 
       perSystem = { pkgs, ... }: {

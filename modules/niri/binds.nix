@@ -1,5 +1,5 @@
 { ... }: {
-  flake.homeModules.niriBinds =
+  flake.homeModules.niri-binds =
     {
       pkgs,
       config,

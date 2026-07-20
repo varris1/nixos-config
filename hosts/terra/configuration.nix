@@ -9,8 +9,9 @@
       imports = [
         self.nixosModules.terraHardware
         self.nixosModules.sops
+        self.nixosModules.noctalia
         self.nixosModules.stylixConfig
-        inputs.noctalia-greeter.nixosModules.default
+        self.nixosModules.steam
 
         self.nixosModules.home-manager
       ];
@@ -155,18 +156,6 @@
 
       programs.fish.enable = true;
 
-      programs.steam = {
-        enable = true;
-        package = pkgs.steam.override {
-          extraEnv = {
-            RADV_EXPERIMENTAL = "heap";
-            PROTON_ENABLE_WAYLAND = 1;
-            WAYLANDDRV_PRIMARY_MONITOR = "DP-1";
-            PROTON_USE_WOW64 = 1;
-          };
-        };
-      };
-      hardware.steam-hardware.enable = true;
       hardware.uinput.enable = true;
       programs.gamescope = {
         enable = true;
@@ -224,8 +213,6 @@
           # "org.freedesktop.impl.portal.OpenURI" = [ "gnome" ];
         };
       };
-
-      programs.noctalia-greeter.enable = true;
 
       programs.nix-ld.enable = true;
 

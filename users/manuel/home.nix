@@ -12,6 +12,8 @@
       ]
       ++ (with self.homeModules; [
         beets
+        fastfetch
+        fastfetch
         fish
         ghostty
         git
@@ -19,12 +21,11 @@
         kew
         mpv
         niri
-        yazi
-        zen-browser
-        fastfetch
-        zellij
-        fastfetch
+        noctalia
         xdg-mime
+        yazi
+        zellij
+        zen-browser
       ]);
 
       qt.enable = true;

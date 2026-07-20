@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.terraDiskoConfig =
+  flake.diskoConfigurations.terra =
     { inputs, ... }:
     {
       imports = [

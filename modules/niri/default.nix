@@ -1,6 +1,6 @@
 { self, ... }:
 {
-  flake.nixosModules.niri = { pkgs, inputs, ... }: {
+  flake.nixosModules.niri = { inputs, ... }: {
     imports = [ inputs.niri.nixosModules.default ];
 
     programs.niri = {

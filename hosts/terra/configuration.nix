@@ -11,6 +11,9 @@
     ../../modules/stylix-shared.nix
     ./disko.nix
     ./preservation.nix
+
+    inputs.niri.nixosModules.default
+    inputs.noctalia-greeter.nixosModules.default
   ];
 
   # boot.loader.systemd-boot.enable = true;

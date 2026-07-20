@@ -7,6 +7,9 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
+
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -37,26 +40,17 @@
     kew.url = "github:ravachol/kew";
     kew.flake = false;
   };
-  outputs = inputs: {
-    formatter.x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
+  outputs =
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      systems = [ "x86_64-linux" ];
 
-    nixosConfigurations.terra = inputs.nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./hosts/terra/configuration.nix
-        inputs.disko.nixosModules.disko
-        inputs.preservation.nixosModules.default
-        inputs.stylix.nixosModules.default
-        inputs.niri.nixosModules.default
-        inputs.noctalia-greeter.nixosModules.default
-        inputs.home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; };
-          home-manager.users.manuel = ./hosts/terra/home.nix;
-        }
+      imports = [
+        (inputs.import-tree ./modules)
       ];
+
+      perSystem = { pkgs, ... }: {
+        formatter = pkgs.nixfmt-tree;
+      };
     };
-  };
 }

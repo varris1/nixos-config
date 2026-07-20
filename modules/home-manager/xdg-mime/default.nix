@@ -1,6 +1,6 @@
 {
   xdg.mimeApps = {
-    enable = true;
+    enable = false;
     defaultApplications = {
     };
   };

@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  inputs,
   ...
 }:
 let
@@ -45,7 +46,7 @@ let
       # 1 = Colors derived from track cover,
       # 2 = Colors derived from TrueColor theme,
       # Color Mode:
-      colorMode = 0;
+      colorMode = 1;
       # Terminal color theme is default.theme in
       # ~/.config/kew/themes (on Linux/FreeBSD/Android),
       # and ~/Library/Preferences/kew/themes (on macOS).
@@ -57,7 +58,7 @@ let
     };
 
     mouse.mouseEnabled = 1;
-    discord.discordRPCEnabled = 1;
+    discord.discordRPCEnabled = 0;
 
     visualizer = {
       visualizerEnabled = 1;
@@ -167,6 +168,11 @@ let
   };
 in
 {
-  home.packages = [ pkgs.kew ];
+  home.packages = [
+    (pkgs.kew.overrideAttrs (old: {
+      version = "4.2.7";
+      src = inputs.kew;
+    }))
+  ];
   xdg.configFile."kew/kewrc".text = lib.generators.toINI { listsAsDuplicateKeys = true; } cfg;
 }

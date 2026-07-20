@@ -7,7 +7,7 @@
     ./ghostty
     ./git
     ./helix
-    # ./kew
+    ./kew
     ./mpv
     ./niri
     ./ssh

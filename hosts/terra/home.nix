@@ -53,6 +53,7 @@
     pkgs.pavucontrol
     pkgs.proton-vpn
     pkgs.qbittorrent
+    pkgs.desktop-file-utils
   ];
 
   home.pointerCursor.enable = true;

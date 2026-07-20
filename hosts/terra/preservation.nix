@@ -74,8 +74,8 @@ in
           ".local/state/wireplumber"
 
           #flatpaks
-          # ".local/share/flatpak"
-          # ".var/app"
+          ".local/share/flatpak"
+          ".var/app"
 
           #Games
           "Games"

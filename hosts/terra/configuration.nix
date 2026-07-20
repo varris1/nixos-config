@@ -172,6 +172,13 @@
     capSysNice = true;
   };
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
+  services.flatpak.enable = true;
+
   services.power-profiles-daemon.enable = true;
 
   environment.systemPackages = with pkgs; [

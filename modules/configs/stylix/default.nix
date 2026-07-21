@@ -44,7 +44,7 @@ let
       dark = "Papirus";
     };
 
-    image = ../../wallpapers/3d-model.jpg;
+    image = ./wallpapers/wallhaven-4g3gde.jpg;
   };
 
 in

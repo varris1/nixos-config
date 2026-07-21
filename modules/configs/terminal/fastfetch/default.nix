@@ -22,6 +22,14 @@
             type = "both";
             paddingLeft = 4;
           };
+
+          bar = {
+            width = 10;
+            char = {
+              elapsed = "■";
+              total = "-";
+            };
+          };
         };
 
         modules = [
@@ -92,6 +100,7 @@
             key = "Memory       ";
             keyColor = "magenta";
             type = "memory";
+            percent.type = 3;
           }
           {
             key = "Local IP     ";

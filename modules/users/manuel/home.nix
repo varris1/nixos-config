@@ -13,7 +13,6 @@
       ++ (with self.homeModules; [
         beets
         fastfetch
-        fastfetch
         fish
         ghostty
         git

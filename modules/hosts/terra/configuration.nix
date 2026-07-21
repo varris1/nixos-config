@@ -8,10 +8,13 @@
     {
       imports = [
         self.nixosModules.terraHardware
+        self.nixosModules.nix
+
         self.nixosModules.sops
         self.nixosModules.noctalia
         self.nixosModules.stylixConfig
         self.nixosModules.steam
+        self.nixosModules.pipewire
 
         self.nixosModules.home-manager
       ];
@@ -104,23 +107,6 @@
       };
 
       security.rtkit.enable = true;
-      services.pipewire = {
-        enable = true;
-        pulse.enable = true;
-        alsa.enable = true;
-
-        extraConfig.pipewire."adjust-sample-rate" = {
-          "default.clock.rate" = 48000;
-          "default.clock.allowed-rates" = [
-            44100
-            48000
-            88200
-            96000
-            176400
-            192000
-          ];
-        };
-      };
 
       security.sudo.enable = false;
       security.doas = {
@@ -231,38 +217,6 @@
           };
         };
       };
-
-      nix = {
-        gc = {
-          automatic = true;
-          dates = "weekly";
-          options = "--delete-older-than 30d";
-        };
-
-        settings = {
-          experimental-features = [
-            "nix-command"
-            "flakes"
-            "pipe-operators"
-          ];
-          auto-optimise-store = true;
-          warn-dirty = false;
-        };
-        nixPath = lib.mapAttrsToList (name: flake: "${name}=${flake.outPath}") inputs;
-        channel.enable = false;
-
-      };
-
-      nixpkgs = {
-        config = {
-          allowUnfree = true;
-          allowUnfreePredicate = (_: true);
-        };
-        overlays = [ inputs.firefox-addons.overlays.default ];
-      };
-
-      documentation.enable = false;
-      documentation.nixos.enable = false;
 
       system.stateVersion = "26.05";
     };

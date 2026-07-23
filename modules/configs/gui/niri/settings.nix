@@ -1,4 +1,4 @@
-{ self, ... }: {
+{
   flake.homeModules.niri-settings = {
     wayland.windowManager.niri.settings = {
       output = [

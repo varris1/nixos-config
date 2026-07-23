@@ -1,5 +1,5 @@
 {
-  flake.nixosModules.nix = { inputs, ... }: {
+  flake.nixosModules.nix = { inputs, lib, ... }: {
     nix = {
       gc = {
         automatic = true;

@@ -1,5 +1,5 @@
 { ... }: {
-  flake.nixosModules.preservationConfig =
+  flake.nixosModules.terraPreservationConfig =
     { inputs, ... }:
     let
       commonMountOptions = [
@@ -71,6 +71,11 @@
 
               ".local/share/fish"
               ".local/share/zoxide"
+
+              {
+                directory = ".local/share/keyrings";
+                mode = "0700";
+              }
 
               ".local/state/noctalia"
               ".local/state/wireplumber"

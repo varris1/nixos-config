@@ -1,22 +1,29 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.nixosModules.terraConfig =
     {
       pkgs,
-      lib,
       ...
     }:
     {
-      imports = [
-        self.nixosModules.terraHardware
-        self.nixosModules.nix
+      imports = with self.nixosModules; [
+        #core
+        terraPreservationConfig
+        terraHardware
+        nix
 
-        self.nixosModules.sops
-        self.nixosModules.noctalia
-        self.nixosModules.stylixConfig
-        self.nixosModules.steam
-        self.nixosModules.pipewire
+        #services
+        gnome-keyring
+        pipewire
+        networking
+        openrgb
 
-        self.nixosModules.home-manager
+        sops
+        noctalia
+        stylixConfig
+        steam
+        niri
+
+        home-manager
       ];
 
       # boot.loader.systemd-boot.enable = true;
@@ -54,8 +61,6 @@
 
       networking.hostName = "terra"; # Define your hostname.
 
-      networking.networkmanager.enable = true;
-
       time.timeZone = "Europe/Vienna";
 
       i18n.defaultLocale = "en_US.UTF-8";
@@ -70,11 +75,6 @@
         LC_TELEPHONE = "de_AT.UTF-8";
         LC_TIME = "de_AT.UTF-8";
       };
-
-      services.udev.extraRules = /* udev */ ''
-        #fixes instant wakeup on gigabyte mobos
-        ACTION=="add" SUBSYSTEM=="pci" ATTR{vendor}=="0x1022" ATTR{device}=="0x1483" ATTR{power/wakeup}="disabled"
-      '';
 
       fonts.packages = [
         pkgs.noto-fonts
@@ -175,7 +175,6 @@
 
       programs.git.enable = true;
 
-      networking.firewall.enable = false;
       services.openssh.enable = true;
 
       hardware.enableRedistributableFirmware = true;

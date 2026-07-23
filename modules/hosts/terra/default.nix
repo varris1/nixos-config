@@ -4,9 +4,6 @@
     modules = [
       self.nixosModules.terraConfig
       self.diskoConfigurations.terra
-      self.nixosModules.preservationConfig
-      self.nixosModules.niri
-      self.nixosModules.sops
     ];
   };
 

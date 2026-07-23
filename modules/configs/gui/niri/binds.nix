@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.niri-binds =
     {
       pkgs,

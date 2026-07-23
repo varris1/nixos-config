@@ -17,6 +17,7 @@
         ghostty
         git
         helix
+        kdeconnect
         kew
         mpv
         niri
@@ -57,11 +58,6 @@
       #   };
       # };
       # stylix.targets.mangohud.enable = false;
-
-      services.kdeconnect = {
-        enable = true;
-        indicator = true;
-      };
 
       home.packages = [
         pkgs.calcure

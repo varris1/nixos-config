@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.zen-browser = { pkgs, inputs, ... }: {
     imports = [ inputs.zen-browser.homeModules.default ];
     programs.zen-browser = {
@@ -20,6 +20,7 @@
           # blocktube
           darkreader
           dearrow
+          enhancer-for-youtube
           istilldontcareaboutcookies
           return-youtube-dislikes
           sponsorblock

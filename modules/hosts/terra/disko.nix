@@ -1,5 +1,5 @@
-{ ... }: {
-  flake.diskoConfigurations.terra =
+{
+  flake.diskoConfigurations.arcturus =
     { inputs, ... }:
     {
       imports = [

@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.fish = {
     programs.fish = {
       enable = true;
@@ -6,6 +6,7 @@
       shellAliases = {
         ec = "hx ~/.nixconf";
         rebuild = "nh os switch";
+        update = "nh os switch --update";
         ff = "fastfetch";
       };
     };

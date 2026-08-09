@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.yazi = { pkgs, ... }: {
     home.packages = [
       pkgs.trash-cli

@@ -32,4 +32,14 @@
     documentation.enable = false;
     documentation.nixos.enable = false;
   };
+
+  flake.homeModules.nix = { config, ... }: {
+    programs.nix-index.enable = true;
+    programs.nix-index-database.comma.enable = true;
+
+    programs.nh = {
+      enable = true;
+      flake = "${config.home.homeDirectory}/.nixconf";
+    };
+  };
 }

@@ -1,4 +1,3 @@
-{ ... }:
 {
   flake.homeModules.xdg-mime = {
     xdg.mimeApps = {

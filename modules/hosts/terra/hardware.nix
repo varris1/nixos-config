@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.nixosModules.terraHardware =
+  flake.nixosModules.arcturusHardware =
     {
       config,
       lib,

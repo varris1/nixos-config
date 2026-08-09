@@ -1,4 +1,4 @@
-{ ... }: {
+{
   flake.homeModules.kew =
     {
       config,
@@ -171,10 +171,7 @@
     in
     {
       home.packages = [
-        (pkgs.kew.overrideAttrs (old: {
-          version = "4.2.7";
-          src = inputs.kew;
-        }))
+        pkgs.kew
       ];
       xdg.configFile."kew/kewrc".text = lib.generators.toINI { listsAsDuplicateKeys = true; } cfg;
     };

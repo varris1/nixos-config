@@ -1,7 +1,6 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
   flake.homeModules.usersManuel =
     {
-      config,
       pkgs,
       inputs,
       ...
@@ -21,6 +20,7 @@
         kew
         mpv
         niri
+        nix
         noctalia
         xdg-mime
         yazi
@@ -34,20 +34,12 @@
 
       programs.discord.enable = true;
 
-      programs.nix-index.enable = true;
-      programs.nix-index-database.comma.enable = true;
-
       programs.fzf.enable = true;
       programs.bat.enable = true;
       programs.btop.enable = true;
       programs.ripgrep.enable = true;
 
       programs.thunderbird.enable = true;
-
-      programs.nh = {
-        enable = true;
-        flake = "${config.home.homeDirectory}/.nixconf";
-      };
 
       # programs.mangohud = {
       #   enable = true;
@@ -59,13 +51,15 @@
       # };
       # stylix.targets.mangohud.enable = false;
 
-      home.packages = [
-        pkgs.calcure
-        pkgs.openmw
-        pkgs.pavucontrol
-        pkgs.proton-vpn
-        pkgs.qbittorrent
-        pkgs.desktop-file-utils
+      home.packages = with pkgs; [
+        bitwarden-cli
+        calcure
+        desktop-file-utils
+        mousai
+        openmw
+        pavucontrol
+        proton-vpn
+        qbittorrent
       ];
 
       home.pointerCursor.enable = true;

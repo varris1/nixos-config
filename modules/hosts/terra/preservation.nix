@@ -1,5 +1,5 @@
-{ ... }: {
-  flake.nixosModules.terraPreservationConfig =
+{
+  flake.nixosModules.arcturusPreservationConfig =
     { inputs, ... }:
     let
       commonMountOptions = [
@@ -59,6 +59,7 @@
               ".cache/tldr"
               ".cache/fontconfig"
 
+              ".config/Bitwarden CLI"
               ".config/calcure"
               ".config/discord"
               ".config/kdeconnect"
@@ -94,6 +95,11 @@
 
               ".config/openmw"
               ".local/share/openmw"
+
+              ".local/share/Hytale"
+              ".local/share/hytale-launcher"
+
+              ".config/Necesse"
             ];
           };
         };

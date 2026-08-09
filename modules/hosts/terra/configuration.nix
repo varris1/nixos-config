@@ -1,5 +1,5 @@
 { self, ... }: {
-  flake.nixosModules.terraConfig =
+  flake.nixosModules.arcturusConfig =
     {
       pkgs,
       ...
@@ -7,15 +7,24 @@
     {
       imports = with self.nixosModules; [
         #core
-        terraPreservationConfig
-        terraHardware
+        arcturusPreservationConfig
+        arcturusHardware
         nix
+        locale
+        boot
+        udev
+
+        #hardware
+        bluetooth
+        graphics
 
         #services
+        avahi
         gnome-keyring
         pipewire
         networking
         openrgb
+        printing_scanning
 
         sops
         noctalia
@@ -28,70 +37,12 @@
 
       # boot.loader.systemd-boot.enable = true;
       # boot.loader.systemd-boot.configurationLimit = 10;
-      boot.loader.limine = {
-        enable = true;
-        secureBoot.enable = true;
-        maxGenerations = 10;
-        extraConfig = ''
-          term_background: FF000000
-        '';
-        efiInstallAsRemovable = true;
-      };
-      boot.loader.efi.canTouchEfiVariables = false;
-
-      # boot.kernelPackages = pkgs.linuxPackages_latest;
-      boot.kernelPackages = pkgs.linuxPackages;
-
-      boot.extraModprobeConfig = ''
-        options rtw89_pci disable_aspm_l1=y
-        options rtw89_pci disable_aspm_l1ss=y
-        options rtw89_pci disable_clkreq=y
-        options rtw89pci disable_aspm_l1=y
-        options rtw89pci disable_aspm_l1ss=y
-        options rtw89pci disable_clkreq=y
-      '';
-
-      boot.kernelParams = [
-        "amdgpu.seamless=1"
-        "quiet"
-
-        "zswap.enabled=1"
-        "zswap.shrinker_enabled=1"
-      ];
-
-      networking.hostName = "terra"; # Define your hostname.
-
-      time.timeZone = "Europe/Vienna";
-
-      i18n.defaultLocale = "en_US.UTF-8";
-      i18n.extraLocaleSettings = {
-        LC_ADDRESS = "de_AT.UTF-8";
-        LC_IDENTIFICATION = "de_AT.UTF-8";
-        LC_MEASUREMENT = "de_AT.UTF-8";
-        LC_MONETARY = "de_AT.UTF-8";
-        LC_NAME = "de_AT.UTF-8";
-        LC_NUMERIC = "de_AT.UTF-8";
-        LC_PAPER = "de_AT.UTF-8";
-        LC_TELEPHONE = "de_AT.UTF-8";
-        LC_TIME = "de_AT.UTF-8";
-      };
+      networking.hostName = "arcturus"; # Define your hostname.
 
       fonts.packages = [
         pkgs.noto-fonts
         pkgs.noto-fonts-color-emoji
       ];
-
-      services.printing.enable = true;
-
-      services.avahi = {
-        enable = true;
-        nssmdns4 = true;
-      };
-
-      hardware.sane = {
-        enable = true;
-        extraBackends = [ pkgs.sane-airscan ];
-      };
 
       services.udisks2.enable = true;
       security.polkit = {
@@ -178,12 +129,6 @@
       services.openssh.enable = true;
 
       hardware.enableRedistributableFirmware = true;
-      hardware.graphics = {
-        enable = true;
-        enable32Bit = true;
-      };
-
-      hardware.amdgpu.initrd.enable = true;
 
       xdg.portal = {
         enable = true;
@@ -203,19 +148,6 @@
 
       services.seatd.enable = true;
       #services.kmscon.enable = true;
-
-      hardware.bluetooth = {
-        enable = true;
-        powerOnBoot = true;
-        settings = {
-          General = {
-            Enable = "Source,Sink,Media,Socket";
-            ControllerMode = "bredr";
-            Experimental = true;
-            FastConnectable = true;
-          };
-        };
-      };
 
       system.stateVersion = "26.05";
     };

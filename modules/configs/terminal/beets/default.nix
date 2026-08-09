@@ -52,7 +52,7 @@
 
         paths = {
           default = "$albumartist/$year - $album%aunique{}/%if{$multidisc,Disc $disc/}$track $title";
-          singleton = "$artist/Singles/$year - $title";
+          singleton = "$artist/!Singles/$year - $title"; # The ! is there to let it appear before any albums
           comp = "Compilations/$year - $album%aunique{}/$track $title";
         };
 
@@ -73,6 +73,12 @@
 
         item_fields = {
           multidisc = "1 if disctotal > 1 else 0";
+        };
+
+        embedart = {
+          auto = true;
+          maxwidth = 1000;
+          quality = 75;
         };
 
         replaygain = {

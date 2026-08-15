@@ -15,7 +15,7 @@
       sops.age.keyFile = "/persist/home/manuel/.config/sops/age/keys.txt";
 
       sops.secrets."user_login_passwords/manuel".neededForUsers = true;
-      sops.secrets."ssh_private_keys/main" = {
+      sops.secrets."ssh_private_keys/github" = {
         owner = "manuel";
         group = "users";
         mode = "0600";

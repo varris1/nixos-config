@@ -10,9 +10,12 @@
         arcturusPreservationConfig
         arcturusHardware
         nix
-        locale
         boot
+        doas
+        locale
+        nix
         udev
+        users
 
         #hardware
         bluetooth
@@ -59,37 +62,10 @@
 
       security.rtkit.enable = true;
 
-      security.sudo.enable = false;
-      security.doas = {
-        enable = true;
-        extraRules = [
-          {
-            users = [ "manuel" ];
-            keepEnv = false;
-            persist = true;
-          }
-        ];
-      };
-
       programs.dconf.enable = true;
 
       programs.fuse.enable = true;
       programs.fuse.userAllowOther = true;
-
-      users.mutableUsers = false;
-      users.users.manuel = {
-        isNormalUser = true;
-        # initialPassword = "12345";
-        extraGroups = [
-          "uinput"
-          "seat"
-          "wheel"
-          "networkmanager"
-          "scanner"
-          "lp"
-        ];
-        shell = pkgs.fish;
-      };
 
       programs.fish.enable = true;
 
@@ -105,8 +81,6 @@
         binfmt = true;
       };
 
-      services.flatpak.enable = true;
-
       services.power-profiles-daemon.enable = true;
 
       environment.systemPackages = with pkgs; [
@@ -119,7 +93,6 @@
         sops
         steam-run
         fuse-overlayfs
-        moonlight-qt
       ];
 
       programs.mtr.enable = true;

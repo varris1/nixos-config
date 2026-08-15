@@ -4,6 +4,8 @@
       pkgs.trash-cli
       pkgs.mediainfo
       pkgs.unar
+      pkgs.ouch
+      pkgs.p7zip
     ];
 
     programs.yazi = {
@@ -25,6 +27,17 @@
               for = "unix";
             }
           ];
+          extract = [
+            {
+              desc = "Extract here";
+              run = ''
+                for f in "$@"; do 
+                  ouch d -y "$f" --dir "''${f%.*}"
+                done
+              '';
+              block = true;
+            }
+          ];
         };
 
         open = {
@@ -36,6 +49,14 @@
             {
               url = "*.nix";
               use = "edit";
+            }
+            {
+              mime = "application/zip";
+              use = "extract";
+            }
+            {
+              mime = "application/x-7z-compressed";
+              use = "extract";
             }
           ];
         };
@@ -62,6 +83,7 @@
         mount = pkgs.yaziPlugins.mount;
         restore = pkgs.yaziPlugins.restore;
         smart-enter = pkgs.yaziPlugins.smart-enter;
+        ouch = pkgs.yaziPlugins.ouch;
       };
 
       keymap = {

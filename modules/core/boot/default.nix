@@ -12,7 +12,6 @@
     boot.loader.efi.canTouchEfiVariables = false;
 
     boot.kernelPackages = pkgs.linuxPackages_latest;
-    # boot.kernelPackages = pkgs.linuxPackages;
 
     boot.extraModprobeConfig = ''
       options rtw89_pci disable_aspm_l1=y

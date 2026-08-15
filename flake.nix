@@ -1,6 +1,7 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-amethyst.url = "github:NixOS/nixpkgs?ref=refs/pull/547296/head";
 
     preservation.url = "github:nix-community/preservation";
 

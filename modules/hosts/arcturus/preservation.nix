@@ -14,6 +14,25 @@
 
       boot.tmp.cleanOnBoot = true;
 
+      systemd.services.systemd-machine-id-commit = {
+        unitConfig = {
+          ConditionPathIsMountPoint = [
+            ""
+            "/persist/etc/machine-id"
+          ];
+          ConditionPathIsReadWrite = [
+            ""
+            "/persist/etc/"
+          ];
+        };
+        serviceConfig = {
+          ExecStart = [
+            ""
+            "systemd-machine-id-setup --commit --root /persist"
+          ];
+        };
+      };
+
       preservation = {
         enable = true;
 
@@ -24,6 +43,7 @@
             {
               file = "/etc/machine-id";
               inInitrd = true;
+              # how = "symlink";
             }
           ];
 
@@ -100,6 +120,9 @@
               ".local/share/hytale-launcher"
 
               ".config/Necesse"
+
+              ".config/AmethystModManager"
+              ".local/share/AmethystModManager"
             ];
           };
         };
@@ -109,11 +132,9 @@
 
           directories = [
             "Music"
-            # ".config/linux-mod-organizer"
-            # ".local/share/linux-mod-organizer"
           ];
         };
       };
-      systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
+      # systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
     };
 }

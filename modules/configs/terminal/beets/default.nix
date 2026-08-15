@@ -5,7 +5,13 @@
 
       package = pkgs.python3Packages.beets.override {
         pluginOverrides = {
-          replaygain.enable = true;
+          replaygain = {
+            enable = true;
+            propagatedBuildInputs = with pkgs.python3Packages; [
+              pygobject3
+              gst-python
+            ];
+          };
         };
       };
 
@@ -22,9 +28,10 @@
           "inline"
           "lastgenre"
           "lyrics"
+          "mbsync"
+          "missing"
           "musicbrainz"
           "replaygain"
-          "mbsync"
         ];
 
         directory = "~/Music";

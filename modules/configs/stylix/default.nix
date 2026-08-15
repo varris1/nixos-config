@@ -1,10 +1,9 @@
-{ inputs, ... }:
 let
   stylixConfig = { pkgs, config, ... }: {
     enable = true;
     overlays.enable = false;
-    # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    # base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
     polarity = "dark";
 
     opacity.terminal = 0.9;
@@ -31,10 +30,10 @@ let
       };
 
       sizes = {
-        applications = 11;
-        desktop = 11;
-        popups = 11;
-        terminal = 11;
+        applications = 12;
+        desktop = 12;
+        popups = 12;
+        terminal = 12;
       };
     };
 
@@ -44,13 +43,20 @@ let
       dark = "Papirus";
     };
 
-    image = ./wallpapers/wallhaven-4g3gde.jpg;
+    image = ./wallpapers/purpled-night.jpg;
   };
 
 in
 {
-  flake.nixosModules.stylixConfig = { pkgs, config, ... }: {
-    imports = [ inputs.stylix.nixosModules.default ];
-    stylix = stylixConfig { inherit pkgs config; };
-  };
+  flake.nixosModules.stylixConfig =
+    {
+      pkgs,
+      config,
+      inputs,
+      ...
+    }:
+    {
+      imports = [ inputs.stylix.nixosModules.default ];
+      stylix = stylixConfig { inherit pkgs config; };
+    };
 }

@@ -1,10 +1,9 @@
 {
   flake.homeModules.xdg-mime = {
     xdg.mimeApps = {
-      enable = false;
+      enable = true;
       defaultApplications = {
       };
     };
-
   };
 }

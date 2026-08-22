@@ -1,10 +1,11 @@
-{ inputs, ... }:
 {
   flake.homeModules.amethyst-mod-manager =
     { pkgs, ... }:
     let
-      libloot = pkgs.python3Packages.callPackage ../../../packages/libloot { };
-      amethyst-mod-manager = pkgs.callPackage ../../../packages/amethyst-mod-manager { inherit libloot; };
+      libloot = pkgs.python3Packages.callPackage ../../../packages/libloot/package.nix { };
+      amethyst-mod-manager = pkgs.callPackage ../../../packages/amethyst-mod-manager/package.nix {
+        inherit libloot;
+      };
     in
     {
 

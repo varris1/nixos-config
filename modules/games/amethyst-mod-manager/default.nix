@@ -2,9 +2,14 @@
   flake.homeModules.amethyst-mod-manager =
     { pkgs, ... }:
     let
-      libloot = pkgs.python3Packages.callPackage ../../../packages/libloot/package.nix { };
+      python3Packages = pkgs.python3Packages.overrideScope (
+        final: prev: {
+          libloot = final.callPackage ../../../packages/libloot/package.nix { };
+        }
+      );
+
       amethyst-mod-manager = pkgs.callPackage ../../../packages/amethyst-mod-manager/package.nix {
-        inherit libloot;
+        inherit python3Packages;
       };
     in
     {

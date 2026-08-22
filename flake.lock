@@ -385,22 +385,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-amethyst": {
-      "locked": {
-        "lastModified": 1786667032,
-        "narHash": "sha256-iqIgigjuoHLOm9rdBJyAm2vK84PrxktpCXrjB/owPE4=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "ce3efea3c7e3acaaa9de1fed341644f5a23f206c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "refs/pull/547296/head",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1785031560,
@@ -561,7 +545,6 @@
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgs-amethyst": "nixpkgs-amethyst",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "preservation": "preservation",

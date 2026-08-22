@@ -7,31 +7,39 @@
     {
       imports = with self.nixosModules; [
         #core
+        arcturusDisko
         arcturusPreservationConfig
         arcturusHardware
+
         nix
         boot
-        doas
         locale
-        nix
-        udev
         users
 
         #hardware
         bluetooth
         graphics
+        udev
 
         #services
         avahi
         gnome-keyring
-        pipewire
+        lact
         networking
         openrgb
+        pipewire
         printing_scanning
+        ssh
 
+        #security
         sops
+        doas
+        polkit
+
+        #misc
+        xdg-portal
         noctalia
-        stylixConfig
+        stylix
         steam
         niri
 
@@ -48,18 +56,6 @@
       ];
 
       services.udisks2.enable = true;
-      security.polkit = {
-        enable = true;
-        extraConfig = ''
-          polkit.addRule(function(action, subject) {
-             if (action.id == "org.noctalia.greeter.apply-appearance" &&
-                 subject.isInGroup("wheel")) {
-               return polkit.Result.YES;
-             }
-           });
-        '';
-      };
-
       security.rtkit.enable = true;
 
       programs.dconf.enable = true;
@@ -86,40 +82,15 @@
       environment.systemPackages = with pkgs; [
         fd
         file
-        helix
         lm_sensors
         ripgrep
-        sbctl
-        sops
-        steam-run
         fuse-overlayfs
       ];
 
       programs.mtr.enable = true;
-
       programs.git.enable = true;
-
-      services.openssh.enable = true;
-
       hardware.enableRedistributableFirmware = true;
-
-      xdg.portal = {
-        enable = true;
-        xdgOpenUsePortal = true;
-        extraPortals = [
-          pkgs.xdg-desktop-portal-gtk
-          pkgs.xdg-desktop-portal-gnome
-        ];
-        config.common = {
-          default = "gnome";
-          # "org.freedesktop.impl.portal.AppChooser" = [ "gnome" ];
-          # "org.freedesktop.impl.portal.OpenURI" = [ "gnome" ];
-        };
-      };
-
       programs.nix-ld.enable = true;
-
-      services.seatd.enable = true;
       #services.kmscon.enable = true;
 
       system.stateVersion = "26.05";

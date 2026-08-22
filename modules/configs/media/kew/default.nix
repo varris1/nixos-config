@@ -4,7 +4,6 @@
       config,
       pkgs,
       lib,
-      inputs,
       ...
     }:
     let
@@ -173,6 +172,7 @@
       home.packages = [
         pkgs.kew
       ];
+
       xdg.configFile."kew/kewrc".text = lib.generators.toINI { listsAsDuplicateKeys = true; } cfg;
     };
 }

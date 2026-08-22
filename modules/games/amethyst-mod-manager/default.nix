@@ -1,5 +1,6 @@
+{ inputs, ... }:
 {
-  flake.homeModules.amethyst-mod-manager = { pkgs, inputs, ... }: {
+  flake.homeModules.amethyst-mod-manager = { pkgs, ... }: {
 
     home.packages = [
       inputs.nixpkgs-amethyst.legacyPackages.${pkgs.stdenv.hostPlatform.system}.amethyst-mod-manager

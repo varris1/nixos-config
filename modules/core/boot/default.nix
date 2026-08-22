@@ -11,7 +11,8 @@
     };
     boot.loader.efi.canTouchEfiVariables = false;
 
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    # boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
     boot.extraModprobeConfig = ''
       options rtw89_pci disable_aspm_l1=y
@@ -23,12 +24,13 @@
     '';
 
     boot.kernelParams = [
-      "amdgpu.seamless=1"
       "quiet"
 
       "zswap.enabled=1"
       "zswap.shrinker_enabled=1"
     ];
+
+    environment.systemPackages = [ pkgs.sbctl ];
 
   };
 }

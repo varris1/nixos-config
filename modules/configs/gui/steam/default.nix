@@ -9,6 +9,7 @@
       };
     };
     hardware.steam-hardware.enable = true;
+    environment.systemPackages = [ pkgs.steam-run ];
 
   };
 }

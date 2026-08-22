@@ -1,8 +1,7 @@
-{ self, ... }: {
+{ self, inputs, ... }: {
   flake.homeModules.usersManuel =
     {
       pkgs,
-      inputs,
       ...
     }:
     {
@@ -24,6 +23,7 @@
         nix
         noctalia
         ssh
+        stylix
         xdg-mime
         yazi
         zellij
@@ -57,6 +57,7 @@
         bitwarden-cli
         calcure
         desktop-file-utils
+        glib
         mousai
         openmw
         pavucontrol
@@ -69,12 +70,6 @@
         WAYLANDDRV_PRIMARY_MONITOR = "DP-1";
         PROTON_USE_WOW64 = 1;
       };
-
-      home.pointerCursor.enable = true;
-      stylix.targets.blender.enable = false;
-      stylix.targets.vencord.enable = false;
-      # xresources.properties = null;
-      stylix.targets.xresources.enable = false;
 
       home.stateVersion = "26.05";
     };

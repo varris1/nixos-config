@@ -1,8 +1,13 @@
 {
+  flake.nixosModules.ssh = {
+    services.openssh.enable = true;
+  };
+
   flake.homeModules.ssh = { osConfig, ... }: {
     programs.ssh = {
       enable = true;
-      matchBlocks = {
+      enableDefaultConfig = false;
+      settings = {
         "github.com" = {
           hostname = "github.com";
           user = "git";

@@ -1,6 +1,8 @@
+{ inputs, ... }:
 {
-  flake.homeModules.zen-browser = { pkgs, inputs, ... }: {
+  flake.homeModules.zen-browser = { pkgs, ... }: {
     imports = [ inputs.zen-browser.homeModules.default ];
+
     programs.zen-browser = {
       enable = true;
       package = inputs.zen-browser.packages.x86_64-linux.default;

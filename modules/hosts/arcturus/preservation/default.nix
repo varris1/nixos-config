@@ -1,6 +1,6 @@
+{ inputs, ... }:
 {
   flake.nixosModules.arcturusPreservationConfig =
-    { inputs, ... }:
     let
       commonMountOptions = [
         "x-gvfs-hide"
@@ -52,6 +52,11 @@
               directory = "/tmp";
               mode = "1777";
             }
+            {
+              directory = "/etc/ssh";
+              mode = "0755";
+            }
+            "/etc/lact"
             "/var/lib/nixos"
             "/var/lib/sbctl"
             "/var/lib/flatpak"
@@ -69,6 +74,8 @@
             ];
 
             directories = [
+              ".local/share/nix"
+
               "Downloads"
               "Pictures"
               "Repos"
@@ -84,9 +91,14 @@
               ".config/discord"
               ".config/kdeconnect"
               ".config/qobuz-dl"
-              ".config/sops"
+              {
+                directory = ".config/sops";
+                mode = "0700";
+              }
               ".config/zen"
               ".config/Proton"
+              ".config/qBittorrent"
+              ".local/share/qBittorrent"
 
               ".thunderbird"
 

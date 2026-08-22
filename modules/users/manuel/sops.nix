@@ -1,15 +1,18 @@
-{ self, ... }:
+{ inputs, ... }:
 {
   flake.nixosModules.sops =
     {
+      pkgs,
       config,
-      inputs,
       ...
     }:
     {
       imports = [
         inputs.sops.nixosModules.sops
       ];
+
+      environment.systemPackages = [ pkgs.sops ];
+
       sops.defaultSopsFile = ../../../secrets.yaml;
       sops.defaultSopsFormat = "yaml";
       sops.age.keyFile = "/persist/home/manuel/.config/sops/age/keys.txt";

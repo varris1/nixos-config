@@ -1,3 +1,4 @@
+{ inputs, ... }:
 let
   stylixConfig = { pkgs, config, ... }: {
     enable = true;
@@ -48,15 +49,22 @@ let
 
 in
 {
-  flake.nixosModules.stylixConfig =
+  flake.nixosModules.stylix =
     {
       pkgs,
       config,
-      inputs,
       ...
     }:
     {
       imports = [ inputs.stylix.nixosModules.default ];
       stylix = stylixConfig { inherit pkgs config; };
     };
+
+  flake.homeModules.stylix = {
+    home.pointerCursor.enable = true;
+    stylix.targets.blender.enable = false;
+    stylix.targets.vencord.enable = false;
+    # xresources.properties = null;
+    stylix.targets.xresources.enable = false;
+  };
 }

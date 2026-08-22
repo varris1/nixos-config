@@ -5,8 +5,8 @@
       functions.fish_greeting = "";
       shellAliases = {
         ec = "hx ~/.nixconf";
-        rebuild = "nh os switch";
-        update = "nh os switch --update";
+        rebuild = "nh os switch ~/.nixconf";
+        update = "nh os switch ~/.nixconf --update";
         ff = "fastfetch";
       };
     };

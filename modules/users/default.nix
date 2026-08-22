@@ -9,7 +9,6 @@
       # initialPassword = "12345";
       extraGroups = [
         "uinput"
-        "seat"
         "wheel"
         "networkmanager"
         "scanner"
@@ -26,7 +25,6 @@
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      extraSpecialArgs = { inherit inputs; };
       backupFileExtension = "hm-bak";
 
       users.manuel = self.homeModules.usersManuel;

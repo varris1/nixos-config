@@ -57,9 +57,10 @@
               mode = "0755";
             }
             "/etc/lact"
-            "/var/lib/nixos"
-            "/var/lib/sbctl"
             "/var/lib/flatpak"
+            "/var/lib/nixos"
+            "/var/lib/OpenRGB"
+            "/var/lib/sbctl"
             "/var/lib/systemd/timers"
             "/var/log"
             "/var/lib/bluetooth"
@@ -90,6 +91,7 @@
               ".config/calcure"
               ".config/discord"
               ".config/kdeconnect"
+              ".config/OpenRGB"
               ".config/qobuz-dl"
               {
                 directory = ".config/sops";

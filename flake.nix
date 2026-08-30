@@ -2,6 +2,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     preservation.url = "github:nix-community/preservation";
 
     disko.url = "github:nix-community/disko";
@@ -23,7 +25,6 @@
     niri.inputs.nixpkgs.follows = "nixpkgs";
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
-
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
 
     stylix.url = "github:nix-community/stylix";
@@ -35,7 +36,9 @@
     firefox-addons.url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
     firefox-addons.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    beets-git.url = "github:beetbox/beets";
+    beets-git.flake = false;
+
   };
   outputs =
     inputs:

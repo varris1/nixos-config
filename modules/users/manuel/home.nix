@@ -10,52 +10,37 @@
       ]
       ++ (with self.homeModules; [
         amethyst-mod-manager
+        bat
         beets
+        btop
+        discord
         fastfetch
         fish
+        fzf
         ghostty
         git
         helix
+        imv
         kdeconnect
         kew
         mpv
         niri
         nix
         noctalia
+        ripgrep
         ssh
         stylix
+        thunderbird
         xdg-mime
         yazi
         zellij
+
         zen-browser
+        brave
       ]);
-
-      qt.enable = true;
-
-      programs.imv.enable = true;
-
-      programs.discord.enable = true;
-
-      programs.fzf.enable = true;
-      programs.bat.enable = true;
-      programs.btop.enable = true;
-      programs.ripgrep.enable = true;
-
-      programs.thunderbird.enable = true;
-
-      # programs.mangohud = {
-      #   enable = true;
-      #   settings = {
-      #     fps_limit = 144;
-      #     no_display = true;i
-      #     fps_limit_method = "late";
-      #   };
-      # };
-      # stylix.targets.mangohud.enable = false;
 
       home.packages = with pkgs; [
         bitwarden-cli
-        calcure
         desktop-file-utils
         glib
         mousai

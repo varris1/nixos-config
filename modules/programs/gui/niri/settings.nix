@@ -32,6 +32,10 @@
           options = "eurosign:e";
         };
 
+        touchpad = {
+          off = [ ];
+        };
+
         mouse.accel-profile = "flat";
 
         focus-follows-mouse._props = {
@@ -107,8 +111,26 @@
         }
 
         {
+          match._props.app-id._raw = ''r#"^steam$"#'';
+          open-floating = true;
+          open-focused = true;
+        }
+
+        {
+          match._props.app-id._raw = ''r#"^gamescope$"#'';
+          open-fullscreen = true;
+          open-on-output = "DP-1";
+        }
+
+        {
+          match._props.title._raw = ''r#"^Guild Wars 2$"#'';
+          open-fullscreen = true;
+        }
+
+        {
           match = [
             { _props.app-id._raw = "r#\"^steam_app_[0-9]+$\"#"; }
+            { _props.app-id._raw = "r#\"^steam_app_default$\"#"; }
             { _props.app-id._raw = "r#\"^com\\.factorio\\.Factorio$\"#"; }
             { _props.app-id._raw = "r#\"^tf_linux64$\"#"; }
             { _props.app-id._raw = "r#\"^X4$\"#"; }

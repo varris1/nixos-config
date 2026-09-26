@@ -1,9 +1,5 @@
 {
   flake.nixosModules.gamescope = {
-    programs.gamescope = {
-      enable = true;
-      enableWsi = true;
-      capSysNice = true;
-    };
+    programs.gamescope.enable = true;
   };
 }

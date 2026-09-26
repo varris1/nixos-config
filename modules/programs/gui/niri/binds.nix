@@ -12,7 +12,10 @@
 
         "Mod+Return" = {
           _props.hotkey-overlay-title = "Open a Terminal: ghostty";
-          spawn-sh = "uwsm app -- ghostty +new-window";
+          spawn = [
+            "ghostty"
+            "+new-window"
+          ];
         };
 
         "XF86AudioRaiseVolume" = {
@@ -85,8 +88,8 @@
 
         "Mod+Page_Down".focus-workspace-down = [ ];
         "Mod+Page_Up".focus-workspace-up = [ ];
-        "Mod+U".focus-workspace-down = [ ];
-        "Mod+I".focus-workspace-up = [ ];
+        # "Mod+U".focus-workspace-down = [ ];
+        # "Mod+I".focus-workspace-up = [ ];
         "Mod+Ctrl+Page_Down".move-column-to-workspace-down = [ ];
         "Mod+Ctrl+Page_Up".move-column-to-workspace-up = [ ];
         "Mod+Ctrl+U".move-column-to-workspace-down = [ ];
@@ -180,8 +183,16 @@
           _props.cooldown-ms = 500; # for some reason pressing the key opens Zen multiple times
           spawn-sh = "uwsm app -- ${lib.getExe config.programs.zen-browser.package}";
         };
-        "Mod+X".spawn-sh = "uwsm app -- ghostty -e yazi";
-        "Mod+Z".spawn-sh = "uwsm app -- ghostty -e btop";
+        "Mod+X".spawn = [
+          "ghostty"
+          "-e"
+          "yazi"
+        ];
+        "Mod+Z".spawn = [
+          "ghostty"
+          "-e"
+          "btop"
+        ];
       };
     };
 }

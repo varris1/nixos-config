@@ -56,6 +56,12 @@
               directory = "/etc/ssh";
               mode = "0755";
             }
+            {
+              directory = "/var/lib/noctalia-greeter";
+              user = "greeter";
+              group = "greeter";
+              mode = "0750";
+            }
             "/etc/lact"
             "/var/lib/flatpak"
             "/var/lib/nixos"
@@ -65,7 +71,6 @@
             "/var/log"
             "/var/lib/bluetooth"
             "/etc/NetworkManager/system-connections"
-            "/var/lib/noctalia-greeter"
           ];
 
           users.manuel = {
@@ -124,6 +129,10 @@
               ".local/share/Steam"
               ".steam"
 
+              #Heroic Launcher
+              ".config/heroic"
+              ".local/share/heroic"
+
               ".factorio"
               ".config/EgoSoft"
 
@@ -137,6 +146,10 @@
 
               ".config/AmethystModManager"
               ".local/share/AmethystModManager"
+
+              ".local/share/Terraria"
+
+              ".config/unity3d"
             ];
           };
         };
@@ -145,10 +158,10 @@
           inherit commonMountOptions;
 
           directories = [
+            "Documents"
             "Music"
           ];
         };
       };
-      # systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
     };
 }

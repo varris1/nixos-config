@@ -36,8 +36,12 @@
     firefox-addons.url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
     firefox-addons.inputs.nixpkgs.follows = "nixpkgs";
 
-    beets-git.url = "github:beetbox/beets";
-    beets-git.flake = false;
+    #non-flake repos
+    openmw-git.url = "github:OpenMW/openmw";
+    openmw-git.flake = false;
+
+    wine-sni-bridge.url = "github:waliori/wine-sni-bridge";
+    wine-sni-bridge.flake = false;
 
   };
   outputs =

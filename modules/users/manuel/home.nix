@@ -9,9 +9,14 @@
         inputs.nix-index-database.homeModules.default
       ]
       ++ (with self.homeModules; [
+        #core
+        nix
+
+        #programs
         amethyst-mod-manager
         bat
         beets
+        brave
         btop
         discord
         fastfetch
@@ -21,40 +26,42 @@
         git
         helix
         imv
-        kdeconnect
         kew
         mpv
         niri
-        nix
         noctalia
         ripgrep
-        ssh
-        stylix
         thunderbird
         xdg-mime
         yazi
         zellij
-
         zen-browser
-        brave
+
+        #services
+        kdeconnect
+        ssh
+        wine-sni-bridge
+
+        #misc
+        stylix
       ]);
 
       home.packages = with pkgs; [
         bitwarden-cli
         desktop-file-utils
         glib
+        heroic
         mousai
-        openmw
+        (openmw.overrideAttrs {
+          version = "git";
+          src = inputs.openmw-git;
+        })
         pavucontrol
         proton-vpn
         qbittorrent
+        kdePackages.skanpage
+        kdePackages.qtstyleplugin-kvantum
       ];
-
-      home.sessionVariables = {
-        PROTON_ENABLE_WAYLAND = 1;
-        WAYLANDDRV_PRIMARY_MONITOR = "DP-1";
-        PROTON_USE_WOW64 = 1;
-      };
 
       home.stateVersion = "26.05";
     };

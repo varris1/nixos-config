@@ -10,7 +10,8 @@
         };
 
         display = {
-          separator = "->   ";
+          # separator = "->   ";
+          separator = "";
           color = {
             separator = "1"; # Bold
           };

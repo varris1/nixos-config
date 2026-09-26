@@ -1,0 +1,3 @@
+[submodule "submodules/wine-sni-bridge"]
+	path = submodules/wine-sni-bridge
+	url = https://github.com/waliori/wine-sni-bridge.git

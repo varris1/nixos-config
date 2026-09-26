@@ -8,8 +8,8 @@
       imports = with self.nixosModules; [
         #core
         arcturusDisko
-        arcturusPreservationConfig
         arcturusHardware
+        arcturusPreservationConfig
 
         nix
         nix-ld
@@ -31,7 +31,6 @@
         niri
         noctalia
         steam
-        stylix
 
         #security
         doas
@@ -42,6 +41,7 @@
         #services
         avahi
         firewall
+        flatpak
         gnome-keyring
         kmscon
         lact
@@ -51,15 +51,20 @@
         power-profiles-daemon
         printing
         sane
+        scx
         ssh
         udisks2
 
         #misc
-        xdg-portal
         home-manager
+        stylix
+        xdg-portal
       ];
 
       networking.hostName = "arcturus"; # Define your hostname.
+
+      environment.sessionVariables = {
+      };
 
       environment.systemPackages = with pkgs; [
         fd

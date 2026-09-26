@@ -4,16 +4,16 @@
     programs.beets = {
       enable = true;
 
-      package = pkgs.python3Packages.beets.overrideAttrs (old: {
-        src = inputs.beets-git;
+      # package = pkgs.python3Packages.beets.overrideAttrs (old: {
+      #   src = inputs.beets-git;
 
-        propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
-          pkgs.python3Packages.pygobject3
-          pkgs.python3Packages.gst-python
-          pkgs.gst_all_1.gstreamer
-          pkgs.gst_all_1.gst-plugins-good
-        ];
-      });
+      #   propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [
+      #     pkgs.python3Packages.pygobject3
+      #     pkgs.python3Packages.gst-python
+      #     pkgs.gst_all_1.gstreamer
+      #     pkgs.gst_all_1.gst-plugins-good
+      #   ];
+      # });
 
       settings = {
         plugins = [

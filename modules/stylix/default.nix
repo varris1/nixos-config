@@ -5,6 +5,8 @@ let
     overlays.enable = false;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
     # base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
+    image = ./wallpapers/3d-model.jpg;
+
     polarity = "dark";
 
     opacity.terminal = 0.9;
@@ -44,7 +46,6 @@ let
       dark = "Papirus";
     };
 
-    image = ./wallpapers/purpled-night.jpg;
   };
 
 in

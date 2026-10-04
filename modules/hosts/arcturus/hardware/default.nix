@@ -14,13 +14,14 @@
       ];
 
       boot.initrd.availableKernelModules = [
-        "nvme"
-        "xhci_pci"
         "ahci"
+        "nvme"
+        "sd_mod"
+        "thunderbolt"
         "usbhid"
         "usb_storage"
-        "uas"
-        "sd_mod"
+        "xhci_pci"
+        "xhci_pci_prom21"
       ];
 
       boot.kernelModules = [ "kvm-amd" ];

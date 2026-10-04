@@ -12,12 +12,17 @@
         #core
         nix
 
+        #desktop
+        niri
+        noctalia
+
         #programs
         amethyst-mod-manager
         bat
         beets
         brave
         btop
+        cava
         discord
         fastfetch
         fish
@@ -28,9 +33,8 @@
         imv
         kew
         mpv
-        niri
-        noctalia
         ripgrep
+        steam
         thunderbird
         xdg-mime
         yazi
@@ -40,7 +44,8 @@
         #services
         kdeconnect
         ssh
-        wine-sni-bridge
+        wl-clip-persist
+        # wine-sni-bridge
 
         #misc
         stylix
@@ -57,10 +62,10 @@
           src = inputs.openmw-git;
         })
         pavucontrol
+        protonplus
         proton-vpn
         qbittorrent
         kdePackages.skanpage
-        kdePackages.qtstyleplugin-kvantum
       ];
 
       home.stateVersion = "26.05";

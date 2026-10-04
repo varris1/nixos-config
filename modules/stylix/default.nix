@@ -3,8 +3,8 @@ let
   stylixConfig = { pkgs, config, ... }: {
     enable = true;
     overlays.enable = false;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
-    # base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
+    # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
     image = ./wallpapers/3d-model.jpg;
 
     polarity = "dark";
@@ -46,6 +46,14 @@ let
       dark = "Papirus";
     };
 
+    targets.kmscon.fonts.override = {
+      monospace = {
+        package = pkgs.nerd-fonts.jetbrains-mono;
+        name = "JetBrainsMono Nerd Font";
+      };
+
+      sizes.terminal = 22;
+    };
   };
 
 in

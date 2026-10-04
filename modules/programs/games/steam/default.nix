@@ -7,12 +7,17 @@
         extraPkgs = pkgs: [
           pkgs.freetype
         ];
-        extraEnv = {
-          PROTON_ENABLE_WAYLAND = 1;
-          WAYLANDDRV_PRIMARY_MONITOR = "DP-1";
-          PROTON_USE_WOW64 = 1;
-        };
       };
+    };
+  };
+
+  flake.homeModules.steam = { pkgs, ... }: {
+    home.packages = [
+      pkgs.protontricks
+    ];
+
+    home.sessionVariables = {
+      PROTON_USE_WOW64 = 1;
     };
   };
 }

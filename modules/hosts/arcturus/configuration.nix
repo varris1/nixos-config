@@ -54,6 +54,7 @@
         scx
         ssh
         udisks2
+        virtualization
 
         #misc
         home-manager
@@ -67,9 +68,15 @@
       };
 
       environment.systemPackages = with pkgs; [
+        android-tools
         fd
         file
         lm_sensors
+        dmidecode
+        inxi
+        amdtop
+        pciutils
+        usbutils
       ];
 
       system.stateVersion = "26.05";

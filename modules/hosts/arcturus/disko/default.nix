@@ -9,12 +9,12 @@
     fileSystems."/persist".neededForBoot = true;
 
     fileSystems."/mnt/storage" = {
-      device = "/dev/disk/by-id/nvme-WDS200T1X0E-00AFY0_21383Q802211_1-part1";
-      fsType = "f2fs";
+      # device = "/dev/disk/by-id/nvme-WDS200T1X0E-00AFY0_21383Q802211_1-part1";
+      device = "/dev/disk/by-id/nvme-WD_BLACK_SN7100_4TB_25500V800322-part1";
+      fsType = "ext4";
       options = [
-        "atgc"
-        "gc_merge"
-        "lazytime"
+        "relatime"
+        "commit=60"
       ];
     };
 
@@ -29,7 +29,8 @@
     };
 
     disko.devices.disk.main = {
-      device = "/dev/disk/by-id/nvme-WDS100T3X0C-00SJG0_2104BQ441903";
+      # device = "/dev/disk/by-id/nvme-WDS100T3X0C-00SJG0_2104BQ441903";
+      device = "/dev/disk/by-id/nvme-WDS200T1X0E-00AFY0_21383Q802211";
       type = "disk";
       content.type = "gpt";
 

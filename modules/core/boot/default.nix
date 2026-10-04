@@ -14,6 +14,10 @@
     # boot.kernelPackages = pkgs.linuxPackages_latest;
     boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 
+    boot.kernelModules = [
+      "ntsync"
+    ];
+
     boot.extraModprobeConfig = ''
       options rtw89_pci disable_aspm_l1=y
       options rtw89_pci disable_aspm_l1ss=y
@@ -28,6 +32,8 @@
 
       "zswap.enabled=1"
       "zswap.shrinker_enabled=1"
+
+      "split_lock_detect=off" # prevent steam dmesg spam
     ];
 
     environment.systemPackages = [ pkgs.sbctl ];

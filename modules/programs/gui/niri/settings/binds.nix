@@ -176,8 +176,8 @@
         "Mod+Shift+E".quit = [ ];
         "Ctrl+Alt+Delete".quit = [ ];
         "Mod+Shift+P".power-off-monitors = [ ];
-        "Mod+D".spawn-sh = "noctalia msg panel-toggle launcher";
-        "Mod+S".spawn-sh = "noctalia msg panel-toggle control-center";
+        "Mod+D".spawn-sh = "uwsm app -- noctalia msg panel-toggle launcher";
+        "Mod+S".spawn-sh = "uwsm app --noctalia msg panel-toggle control-center";
         "Mod+Shift+C".spawn-sh = "pkill noctalia && sleep 2 ; uwsm app -- noctalia";
         "Mod+Q" = {
           _props.cooldown-ms = 500; # for some reason pressing the key opens Zen multiple times

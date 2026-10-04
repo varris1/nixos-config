@@ -10,6 +10,7 @@
   me3,
   meson,
   ninja,
+  nix-update-script,
   python3Packages,
   qt6,
   rustPlatform,
@@ -19,12 +20,12 @@
   xdg-utils,
 }:
 let
-  version = "2.4.3";
+  version = "2.5.3";
   src = fetchFromGitHub {
     owner = "ChrisDKN";
     repo = "Amethyst-Mod-Manager";
     tag = "v${version}";
-    hash = "sha256-3xNEJRTTG700b1OZWYraAryEsqKYbAzXTZ7VIbQZx/I=";
+    hash = "sha256-Y0bpcC0qQSaof2fa9q4Z8kbm4CapVGZScBm/ws0XDQc=";
   };
 
   amethyst-filegraph = rustPlatform.buildRustPackage {
@@ -64,9 +65,11 @@ python3Packages.buildPythonApplication {
     cryptography
     secretstorage
     certifi
-    # not in requirements-vendor.txt
-    libloot
+    xxhash
+    # base
     pyside6
+    # optional
+    libloot
   ];
 
   postPatch = ''
@@ -85,6 +88,12 @@ python3Packages.buildPythonApplication {
         --replace-fail \
             "f'{cls._quote_if_needed(exe)} {cls._quote_if_needed(script)} --nxm %u'" \
             "'amethyst-mod-manager --nxm %u'"
+
+    # proton_run_command
+    substituteInPlace src/Utils/launchers/steam.py \
+        --replace-fail \
+          'base = [_host_python(), str(proton_script), *map(str, args)]' \
+          'base = ["steam-run", str(proton_script), *map(str, args)]'
   '';
 
   dontWrapQtApps = true;
@@ -121,6 +130,16 @@ python3Packages.buildPythonApplication {
   ];
 
   __structuredAttrs = true;
+
+  passthru = {
+    inherit amethyst-filegraph;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "amethyst-filegraph"
+      ];
+    };
+  };
 
   meta = {
     description = "Linux native mod manager for a variety of games";

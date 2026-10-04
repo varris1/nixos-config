@@ -13,6 +13,7 @@
         "networkmanager"
         "scanner"
         "lp"
+        "libvirtd"
       ];
       shell = pkgs.fish;
     };

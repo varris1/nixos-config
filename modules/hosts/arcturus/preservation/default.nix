@@ -71,6 +71,8 @@
             "/var/log"
             "/var/lib/bluetooth"
             "/etc/NetworkManager/system-connections"
+            "/var/lib/libvirt"
+            "/etc/libvirt"
           ];
 
           users.manuel = {
@@ -91,6 +93,7 @@
               ".cache/nix"
               ".cache/tldr"
               ".cache/fontconfig"
+              ".cache/ProtonPlus"
 
               ".config/Bitwarden CLI"
               ".config/calcure"
@@ -120,6 +123,8 @@
               ".local/state/noctalia"
               ".local/state/wireplumber"
 
+              ".gemini"
+
               #flatpaks
               ".local/share/flatpak"
               ".var/app"
@@ -128,10 +133,6 @@
               "Games"
               ".local/share/Steam"
               ".steam"
-
-              #Heroic Launcher
-              ".config/heroic"
-              ".local/share/heroic"
 
               ".factorio"
               ".config/EgoSoft"
@@ -150,6 +151,7 @@
               ".local/share/Terraria"
 
               ".config/unity3d"
+
             ];
           };
         };

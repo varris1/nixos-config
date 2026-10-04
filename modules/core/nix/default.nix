@@ -9,6 +9,7 @@
     {
       nix = {
         settings = {
+          nix-path = lib.mapAttrsToList (name: flake: "${name}=${flake.outPath}") inputs;
           experimental-features = [
             "nix-command"
             "flakes"
@@ -33,7 +34,6 @@
           ];
 
         };
-        nixPath = lib.mapAttrsToList (name: flake: "${name}=${flake.outPath}") inputs;
         registry = lib.mapAttrs (_: flake: { inherit flake; }) inputs;
         channel.enable = false;
 

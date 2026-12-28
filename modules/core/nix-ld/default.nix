@@ -1,5 +1,10 @@
 {
-  flake.nixosModules.nix-ld = {
-    programs.nix-ld.enable = true;
+  flake.nixosModules.nix-ld = { pkgs, ... }: {
+    programs.nix-ld = {
+      enable = true;
+      libraries = with pkgs; [
+        libsoup_3
+      ];
+    };
   };
 }

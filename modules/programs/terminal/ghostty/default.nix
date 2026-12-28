@@ -1,6 +1,5 @@
-{ ... }:
 {
-  flake.homeModules.ghostty = {
+  flake.homeModules.ghostty = { lib, ... }: {
     programs.ghostty = {
       enable = true;
       systemd.enable = true;
@@ -15,6 +14,12 @@
         window-padding-y = 14;
       };
     };
+
+    xdg.configFile."systemd/user/app-com.mitchellh.ghostty.service.d/override-type.conf".text = ''
+      [Service]
+      Type=notify
+      ReloadSignal=
+    '';
 
   };
 }

@@ -13,24 +13,27 @@
         (modulesPath + "/installer/scan/not-detected.nix")
       ];
 
-      boot.initrd.availableKernelModules = [
-        "ahci"
-        "nvme"
-        "sd_mod"
-        "thunderbolt"
-        "usbhid"
-        "usb_storage"
-        "xhci_pci"
-        "xhci_pci_prom21"
-      ];
+      boot.initrd = {
+        includeDefaultModules = false;
+        availableKernelModules = [
+          "nvme"
+          "btrfs"
+          "xhci_pci"
+          "usbhid"
+          "hid_generic"
+          "sd_mod"
+        ];
+      };
 
       boot.kernelModules = [ "kvm-amd" ];
       boot.extraModulePackages = [ ];
       boot.supportedFilesystems = [ "fuse" ];
-      boot.initrd.kernelModules = [ "amdgpu" ];
 
       hardware.amdgpu.initrd.enable = true;
       hardware.amdgpu.overdrive.enable = true;
+
+      boot.kernelParams = [
+      ];
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 

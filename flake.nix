@@ -2,9 +2,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
-
-    preservation.url = "github:nix-community/preservation";
+    # preservation.url = "github:nix-community/preservation";
+    preservation.url = "github:nix-community/preservation/pull/36/head";
 
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
@@ -21,11 +20,13 @@
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
-    niri.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
-    niri.inputs.nixpkgs.follows = "nixpkgs";
+    # niri.url = "git+https://codeberg.org/BANanaD3V/niri-nix";
+    # niri.inputs.nixpkgs.follows = "nixpkgs";
 
+    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+    luciole.url = "github:noctalia-dev/luciole";
 
     stylix.url = "github:nix-community/stylix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
@@ -39,6 +40,9 @@
     #non-flake repos
     openmw-git.url = "github:OpenMW/openmw";
     openmw-git.flake = false;
+
+    orcaslicer-git.url = "github:OrcaSlicer/OrcaSlicer";
+    orcaslicer-git.flake = false;
 
     wine-sni-bridge.url = "github:waliori/wine-sni-bridge";
     wine-sni-bridge.flake = false;

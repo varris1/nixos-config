@@ -2,10 +2,11 @@
 let
   stylixConfig = { pkgs, config, ... }: {
     enable = true;
+    enableReleaseChecks = false;
     overlays.enable = false;
     # base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-material-dark-medium.yaml";
-    image = ./wallpapers/3d-model.jpg;
+    image = ./wallpapers/wallhaven-4g3gde.jpg;
 
     polarity = "dark";
 
@@ -42,8 +43,8 @@ let
 
     icons = {
       enable = true;
-      package = pkgs.papirus-icon-theme;
-      dark = "Papirus";
+      package = pkgs.gruvbox-plus-icons;
+      dark = "Gruvbox-Plus-Dark";
     };
 
     targets.kmscon.fonts.override = {
@@ -54,6 +55,8 @@ let
 
       sizes.terminal = 22;
     };
+
+    targets.limine.enable = false;
   };
 
 in
@@ -71,8 +74,9 @@ in
 
   flake.homeModules.stylix = {
     stylix.targets.blender.enable = false;
+    stylix.targets.rofi.enable = false;
     stylix.targets.vencord.enable = false;
-    # xresources.properties = null;
     stylix.targets.xresources.enable = false;
+    stylix.targets.river.enable = false;
   };
 }

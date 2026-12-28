@@ -9,6 +9,9 @@
     {
       nix = {
         settings = {
+          cores = 12;
+          max-jobs = 4;
+
           nix-path = lib.mapAttrsToList (name: flake: "${name}=${flake.outPath}") inputs;
           experimental-features = [
             "nix-command"
@@ -23,13 +26,11 @@
 
           substituters = [
             "https://cache.nixos.org"
-            "https://attic.xuyh0120.win/lantian" # nix-cachyos
             "https://noctalia.cachix.org"
           ];
 
           trusted-public-keys = [
             "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-            "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=" # nix-cachyos
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
 
@@ -43,11 +44,6 @@
         config = {
           allowUnfree = true;
         };
-
-        overlays = [
-          inputs.firefox-addons.overlays.default
-          inputs.nix-cachyos-kernel.overlays.pinned
-        ];
       };
 
       programs.nh = {

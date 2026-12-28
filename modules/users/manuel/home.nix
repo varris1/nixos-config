@@ -13,14 +13,15 @@
         nix
 
         #desktop
-        niri
+        # niri
+        umbriel
         noctalia
 
         #programs
         amethyst-mod-manager
         bat
         beets
-        brave
+        # brave
         btop
         cava
         discord
@@ -32,6 +33,7 @@
         helix
         imv
         kew
+        luciole
         mpv
         ripgrep
         steam
@@ -56,16 +58,24 @@
         desktop-file-utils
         glib
         heroic
+        kdePackages.skanpage
         mousai
-        (openmw.overrideAttrs {
-          version = "git";
-          src = inputs.openmw-git;
+        openmw
+        (pkgs.symlinkJoin {
+          name = "orca-slicer";
+          paths = [ pkgs.orca-slicer ];
+          buildInputs = [ pkgs.makeBinaryWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/orca-slicer \
+              --set GDK_BACKEND x11
+          '';
         })
         pavucontrol
         protonplus
-        proton-vpn
+        # proton-vpn
         qbittorrent
-        kdePackages.skanpage
+        qidi-studio
+        zenity
       ];
 
       home.stateVersion = "26.05";

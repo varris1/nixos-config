@@ -2,7 +2,7 @@
   flake.homeModules.brave = { pkgs, ... }: {
     programs.chromium = {
       enable = true;
-      package = pkgs.brave;
+      package = pkgs.brave-origin;
     };
   };
 }

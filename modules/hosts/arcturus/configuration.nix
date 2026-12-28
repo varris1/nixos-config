@@ -13,6 +13,7 @@
 
         nix
         nix-ld
+        overlays
 
         boot
         locale
@@ -23,14 +24,18 @@
         graphics
         udev
         uinput
+        upower
 
         #programs
         fish
         fuse
+        gamemode
         gamescope
-        niri
+        # niri
+        umbriel
         noctalia
         steam
+        ydotool
 
         #security
         doas
@@ -39,22 +44,25 @@
         rtkit
 
         #services
+        appimage
         avahi
         firewall
         flatpak
         gnome-keyring
         kmscon
         lact
+        locate
         networkmanager
         openrgb
         pipewire
+        plymouth
         power-profiles-daemon
         printing
         sane
         scx
         ssh
         udisks2
-        virtualization
+        # virtualization
 
         #misc
         home-manager
@@ -62,7 +70,7 @@
         xdg-portal
       ];
 
-      networking.hostName = "arcturus"; # Define your hostname.
+      networking.hostName = "arcturus";
 
       environment.sessionVariables = {
       };
@@ -77,6 +85,7 @@
         amdtop
         pciutils
         usbutils
+        kdiskmark
       ];
 
       system.stateVersion = "26.05";

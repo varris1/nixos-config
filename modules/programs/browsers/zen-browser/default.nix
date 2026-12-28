@@ -5,7 +5,6 @@
 
     programs.zen-browser = {
       enable = true;
-      package = inputs.zen-browser.packages.x86_64-linux.default;
       setAsDefaultBrowser = true;
       profiles.nixos-profile = {
         settings = {
@@ -14,14 +13,14 @@
           "signon.rememberSignons" = false;
           "signon.autofillForms" = false;
           "zen.theme.gradient.show-custom-colors" = true;
-          "zen.window-sync.enabled" = false;
+          # "zen.window-sync.enabled" = false;
         };
 
         extensions.packages = with pkgs.firefox-addons; [
           bitwarden
           blocktube
           darkreader
-          dearrow
+          # dearrow
           enhancer-for-youtube
           istilldontcareaboutcookies
           return-youtube-dislikes
@@ -29,6 +28,7 @@
           startpage-private-search
           ublock-origin
           violentmonkey
+          youtube-shorts-block
         ];
 
         mods = [

@@ -45,6 +45,7 @@
               inInitrd = true;
               # how = "symlink";
             }
+            "/var/cache/locatedb"
           ];
 
           directories = [
@@ -55,6 +56,7 @@
             {
               directory = "/etc/ssh";
               mode = "0755";
+              inInitrd = true;
             }
             {
               directory = "/var/lib/noctalia-greeter";
@@ -100,6 +102,8 @@
               ".config/discord"
               ".config/kdeconnect"
               ".config/OpenRGB"
+              ".config/OrcaSlicer"
+              ".config/QIDIStudio"
               ".config/qobuz-dl"
               {
                 directory = ".config/sops";

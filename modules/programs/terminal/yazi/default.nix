@@ -81,7 +81,6 @@
         };
 
         mount = pkgs.yaziPlugins.mount;
-        restore = pkgs.yaziPlugins.restore;
         smart-enter = pkgs.yaziPlugins.smart-enter;
         ouch = pkgs.yaziPlugins.ouch;
       };
@@ -113,15 +112,6 @@
             ];
             run = "plugin recycle-bin";
             desc = "Open recycle bin menu";
-          }
-          #plugin: restore
-          {
-            on = [
-              "U"
-              "u"
-            ];
-            run = "plugin restore";
-            desc = "Restore last deleted files/folders";
           }
         ];
       };

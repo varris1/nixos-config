@@ -14,6 +14,7 @@
         "scanner"
         "lp"
         "libvirtd"
+        "ydotool"
       ];
       shell = pkgs.fish;
     };

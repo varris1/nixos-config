@@ -7,10 +7,6 @@
         options = "eurosign:e";
       };
 
-      touchpad = {
-        off = [ ];
-      };
-
       mouse.accel-profile = "flat";
 
       focus-follows-mouse._props = {

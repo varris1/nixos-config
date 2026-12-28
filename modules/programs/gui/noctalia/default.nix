@@ -6,6 +6,7 @@
     services.displayManager.noctalia-greeter = {
       enable = true;
       passwordless-sync-users = [ "manuel" ];
+      settings.output.scale = 1.0;
     };
   };
 

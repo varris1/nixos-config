@@ -2,22 +2,9 @@
 {
   flake.homeModules.amethyst-mod-manager =
     { pkgs, ... }:
-    let
-      # FIXME: Remove when PR 547296 lands in nixpkgs
-      python3Packages = pkgs.python3Packages.overrideScope (
-        final: prev: {
-          libloot = final.callPackage (inputs.self + /packages/libloot/package.nix) { };
-        }
-      );
-
-      amethyst-mod-manager = pkgs.callPackage (inputs.self + /packages/amethyst-mod-manager/package.nix) {
-        inherit python3Packages;
-      };
-    in
     {
-
       home.packages = [
-        amethyst-mod-manager
+        pkgs.amethyst-mod-manager
       ];
 
       # xdg.desktopEntries."io.github.Amethyst.ModManager" = {
